@@ -1,8 +1,8 @@
-# BooByte FireFly - Official Releases (v1.1.0)
+# BooByte FireFly - Official Releases (v1.1.1)
 
 [![Featured on BooByte VibeHub](https://boobyte.com/badge/firefly.svg)](https://boobyte.com/app/firefly)
 
-**Real-time `0.1 ms` GPU screen-reactive Ambilight sync for Govee LAN RGBIC LEDs on Windows 10/11 - zero HDMI sync boxes, zero monitor-top cameras, zero cloud lag, and zero kernel drivers.**
+**Real-time `0.1 ms` GPU screen-reactive Ambilight sync for Govee LAN RGBIC LEDs, WLED, OpenRGB, and USB HID peripherals on Windows 10/11 - zero HDMI sync boxes, zero monitor-top cameras, zero cloud lag, and zero kernel drivers.**
 
 Built for pure-black OLED monitors, ultrawide 5K2K rigs, and multi-device Govee rooms by **BooByte LLC**.
 
@@ -14,31 +14,37 @@ Built for pure-black OLED monitors, ultrawide 5K2K rigs, and multi-device Govee 
 
 ---
 
-## Latest Release: v1.1.0 (Windows 10/11 x64)
+## Latest Release: v1.1.1 (Windows 10/11 x64)
 
 | Package | Platform | Direct Download | SHA-256 Checksum |
 | :--- | :--- | :--- | :--- |
-| **Windows 1-Click Installer (Recommended)** | Windows 10/11 x64 | [BooByteFireFly-Setup-1.1.0.exe](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.1.0/BooByteFireFly-Setup-1.1.0.exe) | `55ba45863aa5897309bbf7d3c330f976de94862c7c237ee1874f28b347543138` |
-| **Windows Portable ZIP** | Windows 10/11 x64 | [BooByteFireFly-1.1.0-win-x64.zip](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.1.0/BooByteFireFly-1.1.0-win-x64.zip) | `7b8ababfa08fa95e35bfc9a3df98a9fc81100fee1008e4764dee200e8e52694c` |
-| **Full Checksums** | All | [SHA256SUMS.txt](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.1.0/SHA256SUMS.txt) | Official release hashes |
+| **Windows 1-Click Installer (Recommended)** | Windows 10/11 x64 | [BooByteFireFly-Setup-1.1.1.exe](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.1.1/BooByteFireFly-Setup-1.1.1.exe) | `b3857264663460ed7e6a26e65f09cb3f2141d8461069c4f3c1173b5880917788` |
+| **Windows Portable ZIP** | Windows 10/11 x64 | [BooByteFireFly-1.1.1-win-x64.zip](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.1.1/BooByteFireFly-1.1.1-win-x64.zip) | `d9e9af3235b1759e0a09423d1df30b2c8e61c83e4264a5ff6758d3f6471833bc` |
+| **Full Checksums** | All | [SHA256SUMS.txt](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.1.1/SHA256SUMS.txt) | `b071e8ef59ed0d07e0e62298d42e0581d633246e5f74c95f1a50be022dc10a8d` |
+
+### Quick 1-Line PowerShell SHA-256 Verification
+
+```powershell
+(Get-FileHash .\BooByteFireFly-Setup-1.1.1.exe -Algorithm SHA256).Hash.ToLower()
+```
 
 ---
 
-## What's New in v1.1.0
+## What's New in v1.1.1
 
-- **Unattended Silent Installer (`/VERYSILENT` & Winget Ready):** Guarded the optional WebView2 prompt so silent installs never block, stamped `AppUserModelID` onto installed shortcuts, and added Windows Firewall rules (with clean uninstall cleanup) for Mobile Auto-Discovery `UDP 8766` alongside `UDP 4002` and `TCP 8765`.
-- **OLED, 5K2K & HDR Capture Hardening:** Fixed GDI handle cleanup on exceptions, added per-monitor HDR origin detection, guarded tiny crops, and hardened black-floor / gamma grading against NaN/Inf inputs.
-- **Govee LAN, WLED, Audio & Wake Reliability:** Clean UDP receiver rebind on Windows wake-resume, safe downsampling for >255 Razer and >1,500 WLED LEDs, final BLE RGB delivery on shutdown, and NaN/Inf audio PCM sanitization.
-- **Desktop Autostart & LAN Security Hardening:** Fixed frozen `.exe` autostart shortcut targets (`--no-window`), cached HICON handles, blocked non-loopback clients from altering admin settings, added `/ws?pin=` authentication, and switched WebSocket broadcasts to concurrent fan-out.
-- **Web Studio, Couch Remote & Mobile Companion Polish:** Lightweight `/ws?lite=1` Couch Remote streaming with PIN 401 handling, catalog `lan_colorwc` protocol respect (such as H612F), Mobile Companion WebSocket PIN auth + Aura Pulse trigger fixes, and non-disruptive USB peripheral gain adjustments.
+- **Built-In Windows Network & Firewall Doctor:** Live Windows Network Profile & Firewall inspection (NLM + `HNetCfg.FwPolicy2` COM) with **1-Click Fix Windows Firewall** creating scoped `Private` and `Public LocalSubnet` allow rules (`TCP 8765`, `UDP 4002`, `UDP 8766`) and zero-secret copyable Support Reports.
+- **Non-Destructive Smart Auto & Mobile Coexistence:** Toggling between `Smart Auto` and `Yield` on a static desktop preserves active Govee and mobile lighting scenes without overwriting LAN lights; exiting active screen sync into `Yield` cleanly restores `lan_colorwc` pre-stream RGB/Kelvin baselines alongside Razer `0xB1` stream release.
+- **Silky 60 Hz Standby Scenes & Full Mixed-Protocol Parity:** Continuous accumulated Standby Scene phase (zero color jumps when adjusting Scene Speed), zero-clip `master_brightness` standby crossfades, and exact per-fixture **Warmth Trim** and **Gain** parity across Govee LAN, WLED (`wled_offset` up to 1,500 LEDs), OpenRGB, SteelSeries Apex 3, Razer Basilisk Ultimate, and Win11 Dynamic Lighting.
+- **Zero Slider Fight-Back & Debounced WGC Capture:** Eliminated mid-drag slider snap-back across Desktop Studio and Couch Remote PWA via monotonic `config_rev` + in-flight patch tracking, debounced Target Stream FPS WGC restarts, and preserved `auto_preset_by_app` manual tuning across Studio window focus switches.
+- **State-Machine & Lock/Wake Hardening:** Immediate room blackout on Windows Lock / display sleep (when enabled) across all non-yielded modes, isolated single-fixture Chase Test (`/api/test/{id}` never disturbs sibling LAN or USB fixtures), clean WASAPI default-device switch recovery, and remote WebSocket revocation (`4001`) on PIN changes.
 
 ---
 
 ## Why PC & OLED Builders Switch to FireFly
 
 - **Direct Local Govee LAN Control (UDP `4002`):** Bypasses Govee cloud latency and skips expensive `$80` to `$250` HDMI sync boxes (keeps full HDMI 2.1 / DisplayPort 2.1 bandwidth, HDR, G-Sync/FreeSync, and 165-240 Hz refresh rates untouched!).
-- **2D Spatial Room Mapper:** Drag and place every Govee strip, light bar, wall glide, or bulb around your virtual monitor so screen edges map naturally to your real room layout.
-- **Built for OLED & HDR:** Crisp dark-floor control so pure-black `#000000` scenes stay cinema-dark instead of washing out your room in muddy gray glow.
+- **2D Spatial Room Mapper:** Drag and place every Govee strip, light bar, wall glide, WLED controller, or USB peripheral around your virtual monitor so screen edges map naturally to your real room layout.
+- **Built for OLED & HDR:** Crisp dark-floor control, automatic 16:9 pillarbox & 2.39:1 letterbox cropping, and Scotopic Dark-Room Bio-Shield so pure-black `#000000` scenes stay cinema-dark.
 - **Built-in Phone Remote PWA (`TCP 8765` / `UDP 8766`):** Control scenes, brightness, smoothing, and presets from your phone over local Wi-Fi with zero cloud account required.
 - **Zero Kernel Drivers & Lightweight:** Runs cleanly in user space with published SHA-256 hashes.
 - **Honest Pricing:** Free Starter edition included; optional **$19.99 Lifetime Pro** unlock with offline Ed25519 cryptographic key verification and zero subscriptions.
