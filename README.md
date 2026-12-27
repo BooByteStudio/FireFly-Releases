@@ -1,4 +1,4 @@
-# BooByte FireFly - Official Releases (v1.1.1)
+# BooByte FireFly - Official Releases (v1.2.0)
 
 [![Featured on BooByte VibeHub](https://boobyte.com/badge/firefly.svg)](https://boobyte.com/app/firefly)
 
@@ -7,6 +7,7 @@
 Built for pure-black OLED monitors, ultrawide 5K2K rigs, and multi-device Govee rooms by **BooByte LLC**.
 
 - **Official Product Page & Interactive Room Aura Simulator:** https://boobyte.com/firefly
+- **Unlock FireFly Pro Lifetime ($19.99):** https://boobyte.com/buy/firefly-pro
 - **Watch Complete Setup & Slider Masterclass (11:12):** https://www.youtube.com/watch?v=o6N-BTLP8vE
 - **Watch Launch Trailer:** https://www.youtube.com/watch?v=PV6CiyvVWaI
 - **Support & Troubleshooting:** https://boobyte.com/support
@@ -14,29 +15,29 @@ Built for pure-black OLED monitors, ultrawide 5K2K rigs, and multi-device Govee 
 
 ---
 
-## Latest Release: v1.1.1 (Windows 10/11 x64)
+## Latest Release: v1.2.0 (Windows 10/11 x64)
 
 | Package | Platform | Direct Download | SHA-256 Checksum |
 | :--- | :--- | :--- | :--- |
-| **Windows 1-Click Installer (Recommended)** | Windows 10/11 x64 | [BooByteFireFly-Setup-1.1.1.exe](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.1.1/BooByteFireFly-Setup-1.1.1.exe) | `b3857264663460ed7e6a26e65f09cb3f2141d8461069c4f3c1173b5880917788` |
-| **Windows Portable ZIP** | Windows 10/11 x64 | [BooByteFireFly-1.1.1-win-x64.zip](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.1.1/BooByteFireFly-1.1.1-win-x64.zip) | `d9e9af3235b1759e0a09423d1df30b2c8e61c83e4264a5ff6758d3f6471833bc` |
-| **Full Checksums** | All | [SHA256SUMS.txt](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.1.1/SHA256SUMS.txt) | `b071e8ef59ed0d07e0e62298d42e0581d633246e5f74c95f1a50be022dc10a8d` |
+| **Windows 1-Click Installer (Recommended)** | Windows 10/11 x64 | [BooByteFireFly-Setup-1.2.0.exe](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.2.0/BooByteFireFly-Setup-1.2.0.exe) | `f4a40eb049a6a16949a3ad1d157394fb8e0255ae94eb0888e68d85e9d273c7e8` |
+| **Windows Portable ZIP** | Windows 10/11 x64 | [BooByteFireFly-1.2.0-win-x64.zip](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.2.0/BooByteFireFly-1.2.0-win-x64.zip) | `dd60b5912b6cd18d2cfdde3f9ee4fa499781d78e827548c7205dc772c7b02844` |
+| **Full Checksums** | All | [SHA256SUMS.txt](https://github.com/BooByteStudio/FireFly-Releases/releases/download/v1.2.0/SHA256SUMS.txt) | `71c88e6bc1d66b8df4948c545f35085102e8dd70acb54c6e286e4c91a0a3e8ed` |
 
 ### Quick 1-Line PowerShell SHA-256 Verification
 
 ```powershell
-(Get-FileHash .\BooByteFireFly-Setup-1.1.1.exe -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\BooByteFireFly-Setup-1.2.0.exe -Algorithm SHA256).Hash.ToLower()
 ```
 
 ---
 
-## What's New in v1.1.1
+## What's New in v1.2.0
 
-- **Built-In Windows Network & Firewall Doctor:** Live Windows Network Profile & Firewall inspection (NLM + `HNetCfg.FwPolicy2` COM) with **1-Click Fix Windows Firewall** creating scoped `Private` and `Public LocalSubnet` allow rules (`TCP 8765`, `UDP 4002`, `UDP 8766`) and zero-secret copyable Support Reports.
-- **Non-Destructive Smart Auto & Mobile Coexistence:** Toggling between `Smart Auto` and `Yield` on a static desktop preserves active Govee and mobile lighting scenes without overwriting LAN lights; exiting active screen sync into `Yield` cleanly restores `lan_colorwc` pre-stream RGB/Kelvin baselines alongside Razer `0xB1` stream release.
-- **Silky 60 Hz Standby Scenes & Full Mixed-Protocol Parity:** Continuous accumulated Standby Scene phase (zero color jumps when adjusting Scene Speed), zero-clip `master_brightness` standby crossfades, and exact per-fixture **Warmth Trim** and **Gain** parity across Govee LAN, WLED (`wled_offset` up to 1,500 LEDs), OpenRGB, SteelSeries Apex 3, Razer Basilisk Ultimate, and Win11 Dynamic Lighting.
-- **Zero Slider Fight-Back & Debounced WGC Capture:** Eliminated mid-drag slider snap-back across Desktop Studio and Couch Remote PWA via monotonic `config_rev` + in-flight patch tracking, debounced Target Stream FPS WGC restarts, and preserved `auto_preset_by_app` manual tuning across Studio window focus switches.
-- **State-Machine & Lock/Wake Hardening:** Immediate room blackout on Windows Lock / display sleep (when enabled) across all non-yielded modes, isolated single-fixture Chase Test (`/api/test/{id}` never disturbs sibling LAN or USB fixtures), clean WASAPI default-device switch recovery, and remote WebSocket revocation (`4001`) on PIN changes.
+- **Foreground App Auto-Profile Switching + Smooth Crossfades:** Automatically detects active foreground apps (`Gaming`, `Cinema HDR`, `IDE / Low-Glare OLED`, and `Creator D65`) and smoothly interpolates both lighting grading curves and color parameters over `profile_crossfade_seconds` (`0.0s` to `4.0s`) via cubic smoothstep with mid-flight Alt-Tab re-targeting.
+- **Authentic Free Starter + FireFly Pro ($19.99 Lifetime) & Persisted 15-Minute Live Pro Preview:** Free Starter drives up to 2 Govee LAN/BLE lights forever with full core HDR/WGC screen sync, OLED Black-Floor, Network Doctor, and `aurora` Music Mode (while Scan All and Chase Test flash-test WLED, OpenRGB, USB HID, and 3+ devices). Launch a single persisted 15-minute Live Pro Preview inline from any Pro control or unlock forever offline via Ed25519 key (`FFPRO-...`) at [boobyte.com/buy/firefly-pro](https://boobyte.com/buy/firefly-pro).
+- **JOAT v2.5 Sync Parity & Canonical Health Probes:** Added `GET /api/health` and `GET /api/status` live telemetry endpoints with synchronous `POST /api/config` & `POST /api/preset/{name}` status updates so JOAT `:8490` and Couch Remote `/remote` stay locked in sync without slider or badge snap-back.
+- **NVIDIA D3D11 / WGC Static-Screen CPU Fix:** Eliminated repeated 3-second WGC session teardown loops on static desktops, locked sessions, and non-visual modes (`Yield` / `Music` without full preview WebSockets), reducing idle GPU/CPU overhead.
+- **Windows Network & Firewall Doctor + Non-Destructive Coexistence:** Includes 1-click scoped `LocalSubnet` firewall repair (`TCP 8765`, `UDP 4002`, `UDP 8766`), `Smart Auto <-> Yield` scene preservation, and per-fixture Warmth Trim & Gain parity.
 
 ---
 
